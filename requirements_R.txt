@@ -1,0 +1,16 @@
+# Draft R package list for manuscript code release.
+# Exact versions should be pinned after final sessionInfo capture.
+AUCell
+Matrix
+data.table
+dplyr
+ggplot2
+tidyr
+readr
+stringr
+pheatmap
+ComplexHeatmap
+circlize
+patchwork
+cowplot
+ggrepel
