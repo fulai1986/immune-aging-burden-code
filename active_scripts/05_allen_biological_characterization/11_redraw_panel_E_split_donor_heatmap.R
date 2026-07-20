@@ -84,7 +84,7 @@ high_mid <- median(donor_order$donor_index[donor_order$high_low_group == "High"]
 
 write.table(
   heat,
-  file.path(table_dir, "figure5_panel_E_cd8_split_donor_heatmap_data.tsv"),
+  file.path(table_dir, "figure6_panel_E_cd8_split_donor_heatmap_data.tsv"),
   sep = "\t", quote = FALSE, row.names = FALSE
 )
 
@@ -129,9 +129,9 @@ p <- ggplot() +
     plot.margin = margin(10, 14, 10, 10)
   )
 
-ggsave(file.path(fig_dir, "figure5_panel_E_cd8_split_donor_heatmap_v2.png"),
+ggsave(file.path(fig_dir, "figure6_panel_E_cd8_split_donor_heatmap_v2.png"),
        p, width = 7.5, height = 4.7, dpi = 360)
-ggsave(file.path(fig_dir, "figure5_panel_E_cd8_split_donor_heatmap_v2.pdf"),
+ggsave(file.path(fig_dir, "figure6_panel_E_cd8_split_donor_heatmap_v2.pdf"),
        p, width = 7.5, height = 4.7)
 
 message("Wrote redesigned panel E donor heatmap.")

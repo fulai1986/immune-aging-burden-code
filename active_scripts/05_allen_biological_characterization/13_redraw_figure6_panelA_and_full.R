@@ -95,7 +95,7 @@ paths <- list(
   B = file.path(fig_dir, "figure5_panel_rf_acceleration_distribution.png"),
   C = file.path(fig_dir, "allen_high_low_rf_acceleration_final11_feature_effects.png"),
   D = file.path(fig_dir, "figure5_panel_D_hallmark_available_lineage_heatmap_v2.png"),
-  E = file.path(fig_dir, "figure5_panel_E_cd8_split_donor_heatmap_v2.png"),
+  E = file.path(fig_dir, "figure6_panel_E_cd8_split_donor_heatmap_v2.png"),
   F = file.path(fig_dir, "figure5_panel_continuous_cd8_hallmark_association.png"),
   G = file.path(fig_dir, "figure6_panel_G_gsea_style_NES_broad_style_preview.png")
 )

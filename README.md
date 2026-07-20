@@ -1,8 +1,6 @@
-# Code release draft for the immune-aging burden manuscript
+# Code release for the immune-aging burden manuscript
 
-This folder contains a curated manuscript-facing code set for the active OneK1K discovery and Allen validation analysis. It is intended as the starting point for the public code package described in the manuscript Code Availability statement.
-
-The code in `active_scripts/` was copied from the working analysis folders and grouped by manuscript workflow. Large input data, intermediate matrices, virtual environments, and temporary analysis outputs are not included in this active code-release draft.
+This folder contains the curated manuscript-facing code set for the active OneK1K discovery and Allen validation analysis. The code in `active_scripts/` is grouped by manuscript workflow and supports the analyses, source tables, and data-driven figure panels described in the manuscript. Large input data, intermediate matrices, virtual environments, and temporary analysis outputs are not included.
 
 ## Scope
 
@@ -40,7 +38,7 @@ export AGING_PROJECT_DIR=/path/to/aging_project
 
 Additional paths can be supplied by exporting the variables listed in `config.example.env`. Scripts that require original h5ad files read `ONEK1K_H5AD` and `ALLEN_PSEUDOBULK_H5AD`; scripts that only consume staged project tables generally require only `AGING_PROJECT_DIR`.
 
-The present folder is a curated code archive and reproducibility scaffold. It is closer to a portable code package than the original working directory, but a formal public release should still pin exact package versions and provide a top-level workflow runner.
+The present folder is a curated code archive and reproducibility scaffold. Some final manuscript schematics and compound-layout artwork, including the Figure 1 overview workflow and schematic panels within Figures 4 and 6, were finalized as manuscript artwork; the analytical code supports the underlying data analyses and plotted data panels. A formal public release should still pin exact package versions and provide a top-level workflow runner if full re-execution is required.
 
 ## Active manuscript outputs
 
@@ -50,16 +48,12 @@ The curated code corresponds to the active manuscript sequence:
 - Supplementary figures: Figure S1 through Figure S7.
 - Supplementary tables: Table S1 through Table S13.
 
-The active manuscript code set is limited to the analyses supporting the current main and supplementary figure/table sequence.
+The active manuscript code set is limited to the analyses supporting the current main and supplementary figure/table sequence. Conceptual workflow graphics are documented in the manuscript but are not treated as computational analyses.
 
-## Next cleanup before public deposition
+## Remaining cleanup before archival deposition
 
 1. Replace hard-coded local paths with a project configuration file.
 2. Add a small `config.example.yml` describing input/output locations.
 3. Add exact package versions from the final analysis environment.
 4. Add checksum or accession documentation for externally downloaded data.
 5. Add a top-level run script or Snakemake/Makefile workflow if full re-execution is required by the target journal.
-
-## Citation
-
-If you use this code, please cite the associated manuscript. A permanent archived release will be provided upon publication.

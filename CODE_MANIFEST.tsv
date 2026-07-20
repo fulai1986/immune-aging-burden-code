@@ -1,4 +1,6 @@
 stage	script_path	purpose	manuscript_link
+00_manuscript_artwork	NA_manuscript_artwork	Final Figure 1 overview workflow was prepared as manuscript schematic artwork; no computational analysis script is required	Figure 1
+00_manuscript_artwork	NA_manuscript_artwork	Schematic workflow panels in Figures 4A and 6A were finalized as manuscript artwork; analytical scripts support the data-driven panels	Figure 4A; Figure 6A
 01_onek1k_composition	active_scripts/01_onek1k_composition/01_part1_broad_lineage_age_association.R	OneK1K broad-lineage age-association source analysis	Figure 2; Table S2
 01_onek1k_composition	active_scripts/01_onek1k_composition/01a_plot_onek1k_age_groups.py	Plot OneK1K age-group distribution	Figure 2A; Table S1
 01_onek1k_composition	active_scripts/01_onek1k_composition/01b_plot_onek1k_umap_original_vs_reclassified.py	Plot provided versus reclassified OneK1K UMAP annotations	Figure 2B; Table S2
@@ -21,7 +23,7 @@ stage	script_path	purpose	manuscript_link
 04_allen_validation	active_scripts/04_allen_validation/04a_allen_composition_burden_validation.py	Reconstruct Allen composition burden features	Figure 5A; Table S7
 04_allen_validation	active_scripts/04_allen_validation/04b_allen_state_pathway_aucell_validation.R	Recompute Allen final AUCell state/pathway burden features	Figure 5A; Table S7
 04_allen_validation	active_scripts/04_allen_validation/04c_allen_global_burden_and_model_transfer.py	Reconstruct Allen global burden and apply OneK1K-trained RF without refitting	Figure 5A-B,D; Table S7
-04_allen_validation	active_scripts/04_allen_validation/04g_plot_figure4_external_validation_summary.py	Generate Allen external validation summary figure panels	Figure 5; Table S7
+04_allen_validation	active_scripts/04_allen_validation/04g_plot_figure5_external_validation_summary.py	Generate Allen external validation summary figure panels	Figure 5; Table S7
 04_allen_validation	active_scripts/04_allen_validation/04h_plot_figureS6_cmv_adjusted_external_validation.py	Generate CMV-adjusted Allen sensitivity figure	Figure S6; Table S11
 04_allen_validation	active_scripts/04_allen_validation/04i_plot_prediction_residual_evaluation.py	Generate RF calibration and raw prediction-error diagnostics	Figure S3; Table S10
 05_allen_biological_characterization	active_scripts/05_allen_biological_characterization/01_define_groups_and_test_final_features.R	Define Allen RF acceleration groups and test final 11 burden-feature shifts	Figure 6B-C; Table S13
@@ -29,7 +31,7 @@ stage	script_path	purpose	manuscript_link
 05_allen_biological_characterization	active_scripts/05_allen_biological_characterization/04_hallmark_aging_pathway_characterization.R	Score and test aging-relevant Hallmark pathways in Allen pseudobulk profiles	Figure 6D; Table S13
 05_allen_biological_characterization	active_scripts/05_allen_biological_characterization/11_redraw_panel_E_split_donor_heatmap.R	Generate CD8 Hallmark donor heatmap	Figure 6E; Table S13
 05_allen_biological_characterization	active_scripts/05_allen_biological_characterization/12_redraw_panel_G_standard_gsea_style.R	Generate NES-annotated CD8 Hallmark GSEA analysis plots	Figure 6G; Table S13
-05_allen_biological_characterization	active_scripts/05_allen_biological_characterization/13_redraw_figure6_panelA_and_full.R	Assemble final Figure 6 panel set	Figure 6
+05_allen_biological_characterization	active_scripts/05_allen_biological_characterization/13_redraw_figure6_panelA_and_full.R	Assemble analysis-derived Figure 6 panel preview; final manuscript artwork may be curated separately	Figure 6B-G; Figure 6A schematic artwork noted separately
 06_sensitivity_and_supplements	active_scripts/06_sensitivity_and_supplements/01_run_fully_nested_cv.py	Run fully nested feature-selection sensitivity analysis	Figure S4; Table S9
 06_sensitivity_and_supplements	active_scripts/06_sensitivity_and_supplements/02_compare_models_on_fully_nested_features.py	Compare RF, Ridge, and Elastic Net in nested-selected framework	Figure S4; Table S9
 06_sensitivity_and_supplements	active_scripts/06_sensitivity_and_supplements/03_plot_fully_nested_cv_summary.py	Plot fully nested CV sensitivity figure	Figure S4; Table S9

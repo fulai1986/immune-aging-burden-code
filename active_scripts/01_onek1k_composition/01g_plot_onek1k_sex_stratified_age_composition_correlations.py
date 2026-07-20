@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Figure 1: sex-stratified age correlations in OneK1K composition."""
+"""Supplementary Figure S1: sex-stratified age correlations in OneK1K composition."""
 from __future__ import annotations
 
 import os
@@ -219,9 +219,9 @@ def write_report(df: pd.DataFrame, stats_df: pd.DataFrame) -> None:
     n_by_sex = df["sex"].value_counts().to_dict()
     sig = stats_df[stats_df["spearman_fdr_within_sex"] < 0.05].copy()
     lines = [
-        "# Figure 1 Supplement: Sex-Stratified Age Correlations",
+        "# Figure S1: Sex-Stratified Age Correlations",
         "",
-        "This analysis does not test male-female differences. It asks whether the Figure 1 reclassified composition features remain age-correlated within each sex.",
+        "This analysis does not test male-female differences. It asks whether the Figure 2 reclassified composition features remain age-correlated within each sex.",
         f"Sample size: female n={n_by_sex.get('female', 0)}, male n={n_by_sex.get('male', 0)}.",
         "",
         "FDR correction was performed across the six composition features separately within each sex.",

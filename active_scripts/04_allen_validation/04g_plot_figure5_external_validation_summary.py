@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 4: external validation of the immune-age model."""
+"""Figure 5: external validation of the immune-age model."""
 from __future__ import annotations
 
 import os
@@ -28,9 +28,9 @@ SHAP_IMPORTANCE = TAB_DIR / "part4d_random_forest_shap_feature_importance.tsv"
 ALLEN_SHAP_VALUES = TAB_DIR / "part4d_allen_random_forest_shap_values.tsv"
 ALLEN_GLOBAL_ASSOC = TAB_DIR / "part4c_allen_global_burden_age_association.tsv"
 
-OUT_PNG = FIG_DIR / "figure4_external_validation_summary.png"
-OUT_PDF = FIG_DIR / "figure4_external_validation_summary.pdf"
-OUT_TABLE = TAB_DIR / "figure4_external_validation_summary_metrics.tsv"
+OUT_PNG = FIG_DIR / "figure5_external_validation_summary.png"
+OUT_PDF = FIG_DIR / "figure5_external_validation_summary.pdf"
+OUT_TABLE = TAB_DIR / "figure5_external_validation_summary_metrics.tsv"
 
 
 FEATURE_LABELS = {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Figure 1: reclassified composition by age group and sex."""
+"""Supplementary Figure S1: reclassified composition by age group and sex."""
 from __future__ import annotations
 
 import os
@@ -229,10 +229,10 @@ def write_report(df: pd.DataFrame, summary: pd.DataFrame) -> None:
     sep = "| " + " | ".join(["---"] * len(n_table.columns)) + " |"
     rows = ["| " + " | ".join(map(str, row)) + " |" for row in n_table.to_numpy()]
     lines = [
-        "# Figure 1 Supplement: Age Group And Sex Composition",
+        "# Figure S1: Age Group And Sex Composition",
         "",
         "This is a descriptive composition plot. It does not test male-female differences.",
-        "Age groups and reclassified cell classes follow Figure 1D.",
+        "Age groups and reclassified cell classes follow Figure 2D.",
         "",
         "Donor counts by age group and sex:",
         "",
