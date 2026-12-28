@@ -1,0 +1,21 @@
+source_row	original_feature_id	label	lineage	module_id	biological_axis	older_direction_text	direction	n_original_genes	genes
+3	naive_CD4_loss_state	Naive CD4 state loss	CD4_T	naive_lymphoid_quiescence	Naive lymphoid attrition	Lower score indicates older immune state; burden is direction-aligned by sign inversion	-1	6	CCR7;LEF1;TCF7;IL7R;SELL;LTB
+4	naive_CD8_loss_state	Naive CD8 state loss	CD8_T	naive_lymphoid_quiescence	Naive lymphoid attrition	Lower score indicates older immune state; burden is direction-aligned by sign inversion	-1	6	CCR7;LEF1;TCF7;IL7R;SELL;LTB
+5	cytotoxic_CD8_burden	CD8 cytotoxicity	CD8_T	cytotoxicity	Cytotoxic effector expansion	Higher score indicates older immune state	1	6	NKG7;GNLY;PRF1;GZMB;GZMK;CTSW
+6	cytotoxic_NK_burden	NK cytotoxicity	NK	cytotoxicity	Cytotoxic effector expansion	Higher score indicates older immune state	1	6	NKG7;GNLY;PRF1;GZMB;GZMK;CTSW
+7	ISG_mono_burden	Monocyte ISG response	Mono	interferon_response	Interferon/inflammatory signaling	Higher score indicates older immune state	1	8	ISG15;IFI6;IFIT1;IFIT3;MX1;OAS1;STAT1;IRF7
+8	inflammatory_mono_burden	Monocyte TNF/NF-kB inflammation	Mono	tnf_nfkb_inflammation	TNF/NF-kB inflammatory signaling	Higher score indicates older immune state	1	8	TNF;NFKBIA;NFKBIZ;REL;JUNB;FOS;CXCL8;IL1B
+9	B_aging_burden	B aging	B	B_aging_CD5_like	Age-associated B-cell state	Higher score indicates older immune state	1	8	CD5;ITGAX;TBX21;FCRL5;FCRL4;SIGLEC6;LILRB1;ZEB2
+10	exhaustion_checkpoint_CD8	CD8 checkpoint/exhaustion	CD8_T	exhaustion_checkpoint	Checkpoint/exhaustion-like T-cell state	Higher score indicates older immune state	1	8	PDCD1;CTLA4;LAG3;HAVCR2;TIGIT;TOX;ENTPD1;LAYN
+11	exhaustion_checkpoint_CD4	CD4 checkpoint/exhaustion	CD4_T	exhaustion_checkpoint	Checkpoint/exhaustion-like T-cell state	Higher score indicates older immune state	1	8	PDCD1;CTLA4;LAG3;HAVCR2;TIGIT;TOX;ENTPD1;LAYN
+12	senescence_SASP_CD8	CD8 SASP	CD8_T	senescence_SASP_like	Senescence/SASP-like inflammatory state	Higher score indicates older immune state	1	8	CDKN1A;CDKN2A;SERPINE1;GADD45A;JUN;FOS;CXCL8;IL32
+13	senescence_SASP_NK	NK SASP	NK	senescence_SASP_like	Senescence/SASP-like inflammatory state	Higher score indicates older immune state	1	8	CDKN1A;CDKN2A;SERPINE1;GADD45A;JUN;FOS;CXCL8;IL32
+14	senescence_SASP_Mono	Monocyte SASP	Mono	senescence_SASP_like	Senescence/SASP-like inflammatory state	Higher score indicates older immune state	1	8	CDKN1A;CDKN2A;SERPINE1;GADD45A;JUN;FOS;CXCL8;IL32
+15	mitochondrial_OXPHOS_CD4	CD4 mitochondrial OXPHOS	CD4_T	mitochondrial_OXPHOS	Mitochondrial/OXPHOS activity	Higher score indicates older immune state	1	9	NDUFB8;NDUFA4;SDHB;UQCRC1;UQCRH;COX5A;COX6C;ATP5F1A;ATP5F1B
+16	mitochondrial_OXPHOS_CD8	CD8 mitochondrial OXPHOS	CD8_T	mitochondrial_OXPHOS	Mitochondrial/OXPHOS activity	Higher score indicates older immune state	1	9	NDUFB8;NDUFA4;SDHB;UQCRC1;UQCRH;COX5A;COX6C;ATP5F1A;ATP5F1B
+17	mitochondrial_OXPHOS_NK	NK mitochondrial OXPHOS	NK	mitochondrial_OXPHOS	Mitochondrial/OXPHOS activity	Higher score indicates older immune state	1	9	NDUFB8;NDUFA4;SDHB;UQCRC1;UQCRH;COX5A;COX6C;ATP5F1A;ATP5F1B
+18	antigen_presentation_Mono	Monocyte antigen presentation	Mono	antigen_presentation_MHCII	Antigen presentation	Higher score indicates older immune state	1	8	HLA-DRA;HLA-DRB1;HLA-DPA1;HLA-DPB1;HLA-DQA1;HLA-DQB1;CD74;CIITA
+19	antigen_presentation_B	B antigen presentation	B	antigen_presentation_MHCII	Antigen presentation	Higher score indicates older immune state	1	8	HLA-DRA;HLA-DRB1;HLA-DPA1;HLA-DPB1;HLA-DQA1;HLA-DQB1;CD74;CIITA
+20	cell_cycle_CD8	CD8 cell cycle	CD8_T	cell_cycle_proliferation	Proliferative activity	Higher score indicates older immune state	1	8	MKI67;TOP2A;STMN1;TYMS;UBE2C;HMGB2;PCNA;MCM5
+21	cell_cycle_NK	NK cell cycle	NK	cell_cycle_proliferation	Proliferative activity	Higher score indicates older immune state	1	8	MKI67;TOP2A;STMN1;TYMS;UBE2C;HMGB2;PCNA;MCM5
+22	NLRP3_inflammasome_Mono	Monocyte NLRP3 inflammasome	Mono	NLRP3_inflammasome	Inflammasome activation	Higher score indicates older immune state	1	8	NLRP3;PYCARD;CASP1;IL1B;IL18;NOD2;GBP5;MEFV

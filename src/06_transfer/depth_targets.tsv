@@ -1,0 +1,7 @@
+subtype	onek_target_common_umi
+CD4 Naive	1064
+CD4 TCM	1184
+CD8 Naive	1119
+CD8 TEM	1210
+NK	1225
+Treg	736

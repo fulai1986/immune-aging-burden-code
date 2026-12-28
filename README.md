@@ -1,59 +1,78 @@
-# Code release for the immune-aging burden manuscript
+# Immune aging burden and immune age acceleration
 
-This folder contains the curated manuscript-facing code set for the active OneK1K discovery and Allen validation analysis. The code in `active_scripts/` is grouped by manuscript workflow and supports the analyses, source tables, and data-driven figure panels described in the manuscript. Large input data, intermediate matrices, virtual environments, and temporary analysis outputs are not included.
+Analysis and figure code for the immune aging study (V4). OneK1K is the discovery and internal prediction cohort. Allen is the external validation cohort. All primary inferential units are donors.
 
-## Scope
+The primary model contains **12 composition features and 9 cell-state features**. The reduced model excludes the four CD8 TEM state features and is used only for sensitivity analysis. The external combined-model result uses a single depth-matched Allen input and frozen OneK1K parameters.
 
-Included:
+[Workflow and required inputs](WORKFLOW.md) · [Table and panel index](tables.tsv) · [Source inventory](sources.tsv)
 
-- OneK1K composition analysis and Figure 2 source workflows.
-- AUCell state/pathway burden construction and global burden assembly.
-- OneK1K immune-age modeling, Random Forest SHAP interpretation, and model export.
-- Allen annotation harmonization, feature reconstruction, RF transfer, SHAP comparison, CMV sensitivity, and prediction diagnostics.
-- Allen RF-acceleration high/low biological characterization using final burden-feature traceability and Hallmark pseudobulk pathway readouts.
-- Fully nested feature-selection sensitivity analysis, PCA burden sensitivity, and feature-set ablation.
+## Start here
 
-Not included in this draft:
+See [Release guide](RELEASE.md) for the companion aggregate archive, figure-only installation, donor-input requirements and test scope. [Seed references](seeds.tsv) and [R environment inventory](R-versions.txt) document the available settings. The commands below use the separate supplementary workbooks.
 
-- Raw large data files, downloaded archives, virtual environments, and temporary AUCell chunk outputs.
-- Iterative figure-preview scripts that were superseded by final manuscript panels.
-
-## Directory layout
-
-- `active_scripts/01_onek1k_composition/`: OneK1K age distribution, reclassification, composition summaries, and composition-age analyses.
-- `active_scripts/02_burden_construction/`: AUCell input export, official AUCell scoring, state/pathway stability selection, and final burden construction.
-- `active_scripts/03_modeling/`: final immune-age model training, model export, RF SHAP interpretation, and internal/external performance comparison.
-- `active_scripts/04_allen_validation/`: Allen annotation harmonization, burden reconstruction, RF transfer, SHAP comparison, CMV sensitivity, and calibration diagnostics.
-- `active_scripts/05_allen_biological_characterization/`: Allen RF-defined acceleration groups, final burden-feature traceability, Hallmark pseudobulk pathway analysis, and Figure 6 source workflows.
-- `active_scripts/06_sensitivity_and_supplements/`: fully nested sensitivity analysis, PCA burden sensitivity, and feature-set ablation.
-
-## Expected execution context
-
-Most scripts were developed to run from the project root:
+Use Python 3.12 in a virtual environment. Run commands from the repository root. Use a fresh working directory outside the repository. The source templates are staged automatically so that relative imports and input paths resolve.
 
 ```bash
-cd /path/to/aging_project
-export AGING_PROJECT_DIR=/path/to/aging_project
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python tools/check.py
+Rscript --vanilla tools/check_r.R --packages
 ```
 
-Additional paths can be supplied by exporting the variables listed in `config.example.env`. Scripts that require original h5ad files read `ONEK1K_H5AD` and `ALLEN_PSEUDOBULK_H5AD`; scripts that only consume staged project tables generally require only `AGING_PROJECT_DIR`.
+For the following figures, only the Python plotting dependencies and the nine manuscript workbooks are needed. Place the original files named `Table S1.xlsx` through `Table S9.xlsx` in a separate directory. Set the paths below to your local directories.
 
-The present folder is a curated code archive and reproducibility scaffold. Some final manuscript schematics and compound-layout artwork, including the Figure 1 overview workflow and schematic panels within Figures 4 and 6, were finalized as manuscript artwork; the analytical code supports the underlying data analyses and plotted data panels. A formal public release should still pin exact package versions and provide a top-level workflow runner if full re-execution is required.
+```bash
+WORK="$PWD/../immune-aging-work"
+BOOKS="$PWD/../supplementary-tables"
+python tools/workspace.py "$WORK" --tables "$BOOKS"
+python tools/check.py "$WORK"
+python tools/run.py "$WORK" plot_Fig2D.py
+python tools/run.py "$WORK" plot_upset.py
+python tools/run.py "$WORK" shared_nonstate_22genes_plot.py --panel 5B
+python tools/run.py "$WORK" shared_nonstate_22genes_plot.py --panel S4A
+python tools/run.py "$WORK" plot_Fig5C.py
+python tools/run.py "$WORK" plot_Fig6A_6E_S7AB.py
+python tools/run.py "$WORK" plot_Fig6FG.py
+python tools/run.py "$WORK" plot_FigS5.py
+python tools/run.py "$WORK" plot_FigS6A.py
+python tools/run.py "$WORK" plot_FigS6B.py
+```
 
-## Active manuscript outputs
+Find outputs under the staged script directories listed in `sources.tsv`. For S5 look in `project/aging/revision_2026-12-17/03_figures/FigS5`. To list all exported graphics run `find "$WORK" -name '*.pdf'`. Staging without `--tables` prepares code only. The extractor reads 54 data sheets, omits workbook indexes, preserves sheet order and writes tabular values. Excel formatting and the original compressed file bytes are not reconstructed.
 
-The curated code corresponds to the active manuscript sequence:
+## Figure 5 and Figure S4A
 
-- Main figures: Figure 1 through Figure 6.
-- Supplementary figures: Figure S1 through Figure S7.
-- Supplementary tables: Table S1 through Table S13.
+Table S7D supplies the 352 significant gene–subtype pairs for Figure 5A. The shared-gene panels show 13 selected genes in Figure 5B and all 22 shared genes in Figure S4A. Figure 5C uses Table S7C. Figure 5D requires two additional donor and prediction files described in [the workflow](WORKFLOW.md#figure-5d). The 23 columns in Table S7F provide the summary estimates.
 
-The active manuscript code set is limited to the analyses supporting the current main and supplementary figure/table sequence. Conceptual workflow graphics are documented in the manuscript but are not treated as computational analyses.
+## Figure 3G–H and Table S5D
 
-## Remaining cleanup before archival deposition
+S5D reports unadjusted and fully adjusted correlations for 981 donors and a fully adjusted sensitivity analysis for the 435 donors with all 21 features measured. Figure 3H shows adjusted residuals with a linear fit and a 95% confidence band. Individual points require the two donor files described in [the workflow](WORKFLOW.md#burden-correlations). After staging and obtaining these inputs, run the following commands.
 
-1. Replace hard-coded local paths with a project configuration file.
-2. Add a small `config.example.yml` describing input/output locations.
-3. Add exact package versions from the final analysis environment.
-4. Add checksum or accession documentation for externally downloaded data.
-5. Add a top-level run script or Snakemake/Makefile workflow if full re-execution is required by the target journal.
+```bash
+python tools/run.py "$WORK" analyze_burden_correlations.py
+python tools/run.py "$WORK" plot_Fig3G.py
+python tools/run.py "$WORK" plot_Fig3H.py
+```
+
+## Guide to the code
+
+| Module | Scope | Tables |
+|---|---|---|
+| 01_composition | Cohort summaries, lineage and subtype proportions, selection | S1–S3 |
+| 02_state | AUCell, donor aggregation, age models, stability and burden | S3–S5 |
+| 03_prediction | Internal model comparison, XGBoost, TreeSHAP, IAA and residuals | S6A–I |
+| 04_expression | Pseudobulk, high versus low IAA, continuous IAA and Hallmark analysis | S7A–H |
+| 05_mapping | Allen annotation, marker profiles and cross-cohort comparison | S8A–B |
+| 06_transfer | Reference transformations, age-matched training, depth matching and frozen prediction | S8C–G |
+| 07_CMV | CMV models, CD8 TEM expression and enrichment | S9A–K |
+| 08_sensitivity | Reduced 17-feature model and paired comparisons | S6J–L, S7I–L, S9L–M |
+| 09_figures | Revised panel renderers, including Fig. 2D and Fig. 3F–H | See tables.tsv |
+
+## Reproduction scope
+
+This release contains scripts and non-individual reference definitions. Obtain workbooks, raw inputs and restricted metadata separately. Keep generated workspaces private. No raw cells, donor tables, fitted models, supplementary workbooks or manuscript files are distributed here.
+
+The table-only examples and additional renderers using existing checkpoints were tested locally. The complete raw-data workflow has not been rerun for this distribution. Some stages require upstream annotations, checkpoints or published tables. Final page assembly, schematic artwork and spreadsheet styling are outside the scope of the scripts. See [workflow notes](WORKFLOW.md) before interpreting a regenerated panel.
+
+The dated paths in the staged workspace preserve dependencies between scripts. The upload contains a single selected set of sources. The upstream hashes in `sources.tsv` identify the source files before path changes, extraction of individual panels and input adaptations. `SHA256SUMS` covers the distributed files.

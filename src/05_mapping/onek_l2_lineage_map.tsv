@@ -1,0 +1,32 @@
+source_label	broad_lineage	main_five_lineage	retain_for_inventory	note
+CD4 Naive	CD4_T	1	1	
+CD4 TCM	CD4_T	1	1	
+CD4 TEM	CD4_T	1	1	
+CD4 CTL	CD4_T	1	1	
+CD4 Proliferating	CD4_T	1	1	
+Treg	CD4_T	1	1	Separate L2 label; included in CD4 lineage but kept as its own subtype.
+CD8 Naive	CD8_T	1	1	
+CD8 TCM	CD8_T	1	1	
+CD8 TEM	CD8_T	1	1	
+CD8 Proliferating	CD8_T	1	1	
+B naive	B	1	1	
+B intermediate	B	1	1	
+B memory	B	1	1	
+Plasmablast	B	1	1	
+NK	NK	1	1	
+NK_CD56bright	NK	1	1	
+NK Proliferating	NK	1	1	
+CD14 Mono	Monocyte	1	1	
+CD16 Mono	Monocyte	1	1	
+cDC1	DC	0	1	
+cDC2	DC	0	1	
+pDC	DC	0	1	
+ASDC	DC	0	1	Dendritic-cell label retained as separate subtype.
+MAIT	Other_T	0	1	T lineage without assumed CD4 or CD8 assignment.
+gdT	Other_T	0	1	Gamma-delta T lineage without assumed CD4 or CD8 assignment.
+dnT	Other_T	0	1	Double-negative T lineage without assumed CD4 or CD8 assignment.
+ILC	ILC	0	1	Separate innate lymphoid lineage; do not pool with NK.
+HSPC	Progenitor	0	1	Non-mature immune/progenitor label; outside main-five analysis.
+Eryth	Erythroid	0	1	Erythroid label; outside immune analysis.
+Platelet	Platelet	0	1	Platelet label; outside immune analysis.
+Doublet	QC_exclude	0	0	Technical doublet annotation; exclude from biological analyses.

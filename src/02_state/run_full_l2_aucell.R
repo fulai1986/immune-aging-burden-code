@@ -1,0 +1,17 @@
+suppressPackageStartupMessages({library(AUCell);library(Matrix);library(data.table)})
+args<-commandArgs(trailingOnly=TRUE)
+p<-args[1];o<-args[2];set.seed(as.integer(args[3]))
+x<-as(readMM(file.path(p,'expr.mtx')),'CsparseMatrix')
+g<-fread(file.path(p,'genes.tsv'))$gene;c<-fread(file.path(p,'cells.tsv'))
+m<-fread(file.path(p,'modules.tsv'))
+rownames(x)<-g;colnames(x)<-c$cell_id
+sets<-setNames(strsplit(m$genes,';',fixed=TRUE),m$original_feature_id)
+r<-AUCell_buildRankings(x,plotStats=FALSE,splitByBlocks=TRUE,verbose=FALSE)
+a<-AUCell_calcAUC(sets,r,aucMaxRank=ceiling(.05*nrow(x)),normAUC=TRUE,verbose=FALSE)
+y<-as.data.table(t(getAUC(a)),keep.rownames='cell_id')
+y<-melt(y,id.vars='cell_id',variable.name='original_feature_id',value.name='AUCell_raw')
+y<-merge(y,c,by='cell_id',sort=FALSE)
+y<-merge(y,m[,.(original_feature_id,lineage,direction)],by='original_feature_id',sort=FALSE)
+y<-y[cell_lineage==lineage,.(cell_id,donor_id,subtype,pool,original_feature_id,AUCell_raw)]
+stopifnot(all(is.finite(y$AUCell_raw)),all(y$AUCell_raw>=0),all(y$AUCell_raw<=1))
+fwrite(y,o,sep='\t')

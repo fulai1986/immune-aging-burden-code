@@ -1,0 +1,55 @@
+code	name	description	figure	file	rows	columns
+S1A	S1A_Cohort	Donor ages and PBMC counts by age group	1A, 2	supplementary_data/S_COHORT_COMPOSITION/A_cohort.tsv	5	8
+S1B	S1B_Cell_annotations	Immune-cell labels and counts	1A, 2	supplementary_data/S_COHORT_COMPOSITION/B_cell_annotations.tsv	20	3
+S1C	S1C_Observed_composition	Cell fractions by age group and parent lineage	1A, 2	supplementary_data/S_COHORT_COMPOSITION/C_observed_composition.tsv	125	7
+S2	S2	Age associations, redundancy and selection decisions	1B, 2D,E and S1A–L	supplementary_data/S_COMPOSITION_SCREEN/composition_screening.tsv	24	19
+S3	S3	Raw and adjusted correlations with pairwise sample sizes	2, S2B,C	supplementary_data/S_FEATURE_CORRELATIONS/all_feature_pairs.tsv	312	11
+S4	S4	Candidate gene sets, age effects and selection frequencies	1B, 3A–D, S2A	supplementary_data/S_STATE_SCREEN/state_candidates_screening.tsv	72	30
+S5A	S5A_Feature_definitions	Feature directions and OneK1K reference parameters	1C, 3E,F	supplementary_data/S_BURDEN/A_feature_definitions_scaling.tsv	21	9
+S5B	S5B_Age_coverage	Feature availability by age group	3E,F	supplementary_data/S_BURDEN/B_age_group_coverage.tsv	5	4
+S5C	S5C_Age_associations	Burden associations with age and sensitivity estimates	3E,F	supplementary_data/S_BURDEN/C_age_associations.tsv	6	7
+S5D	S5D_Burden_correlations	Correlations between composition and state burdens	3G,H	supplementary_data/S_BURDEN/D_burden_correlations.tsv	3	8
+S6A	S6A_Model_performance	Prediction metrics by model and validation scheme	4A,B, S3A	supplementary_data/S_IMMUNE_AGE/AGE_MODEL_A_model_performance.tsv	14	9
+S6B	S6B_Fold_performance	Performance in individual validation folds	4A,B, S3A	supplementary_data/S_IMMUNE_AGE/AGE_MODEL_B_fold_performance.tsv	70	10
+S6C	S6C_SHAP	SHAP contributions and missing values by feature	4C, S3B	supplementary_data/S_IMMUNE_AGE/AGE_MODEL_C_feature_SHAP_and_missingness.tsv	21	15
+S6D	S6D_Model_parameters	Model specifications and hyperparameters	4A,B, S3A	supplementary_data/S_IMMUNE_AGE/AGE_MODEL_D_final_model_specifications.tsv	6	5
+S6E	S6E_IAA_definition	IAA definition and quintile thresholds	4D	supplementary_data/S_IMMUNE_AGE/IAA_PROFILE_A_IAA_definition_and_cutoffs.tsv	1	9
+S6F	S6F_Burden_profiles	Composition and state residuals by IAA group	1D, 4E,F	supplementary_data/S_IMMUNE_AGE/IAA_PROFILE_B_IAA_group_quadrants.tsv	12	6
+S6G	S6G_Residual_models	Covariates in the two burden residual models	4E,F	supplementary_data/S_IMMUNE_AGE/IAA_PROFILE_C_burden_residual_models.tsv	3	5
+S6H	S6H_Demographics	Age and sex by IAA group	S3C, left and right	supplementary_data/S_IMMUNE_AGE/IAA_PROFILE_D_demographic_summary.tsv	2	15
+S6I	S6I_Demographic_tests	Age and sex comparisons between extreme groups	S3C, left and right	supplementary_data/S_IMMUNE_AGE/IAA_PROFILE_E_demographic_tests.tsv	5	13
+S6J	S6J_Reduced_model	Prediction with 21 and 17 features	S5A	supplementary_data/S_IMMUNE_AGE/IAA17_A_performance.tsv	2	12
+S6K	S6K_Paired_predictions	Paired donor predictions and IAA estimates	S5A,B	supplementary_data/S_IMMUNE_AGE/IAA17_B_paired_predictions.tsv	981	9
+S6L	S6L_Group_overlap	Overlap of IAA groups across models	S5B	supplementary_data/S_IMMUNE_AGE/IAA17_C_group_overlap.tsv	3	4
+S7A	S7A_High_vs_low	High versus low IAA across immune subtypes	5A–C, S4A	supplementary_data/S_IAA_MOLECULAR/IAA_TRANSCRIPTOME_A_high_low_all_tests.tsv.gz	74467	12
+S7B	S7B_Continuous_IAA	Expression changes per 10 IAA years	5C,D	supplementary_data/S_IAA_MOLECULAR/IAA_TRANSCRIPTOME_B_continuous_IAA_all_tests.tsv.gz	67245	16
+S7C	S7C_Matched_effects	Matched group and continuous effects	5C	supplementary_data/S_IAA_MOLECULAR/IAA_TRANSCRIPTOME_C_matched_effects.tsv.gz	62729	21
+S7D	S7D_Shared_DEGs	Differentially expressed genes and shared signals	5A,B, S4A	supplementary_data/S_IAA_MOLECULAR/IAA_TRANSCRIPTOME_D_nonstate_DEG_and_shared_gene_annotations.tsv	352	17
+S7E	S7E_Model_QC	Donor coverage and model quality checks	5A,D	supplementary_data/S_IAA_MOLECULAR/IAA_TRANSCRIPTOME_E_model_coverage_QC.tsv	28	17
+S7F	S7F_ID2	ID2 effects in naive and effector memory CD8 T cells	5D	supplementary_data/S_IAA_MOLECULAR/IAA_TRANSCRIPTOME_F_ID2_effects.tsv	2	23
+S7G	S7G_Hallmark_GSEA	Hallmark enrichment across 628 pathway–subtype tests	S4B,C (10 significant among 18 displayed in B)	supplementary_data/S_IAA_MOLECULAR/IAA_GSEA_A_all_pathway_tests.tsv	628	12
+S7H	S7H_Leading_edge	Leading-edge genes for significant pathways	S4B,C	supplementary_data/S_IAA_MOLECULAR/IAA_GSEA_B_significant_pathway_leading_edges.tsv	380	15
+S7I	S7I_Sensitivity_DEG	CD8 TEM group contrasts across models	S5C	supplementary_data/S_IAA_MOLECULAR/IAA17_D_CD8_TEM_high_low_log2FC.tsv	8759	4
+S7J	S7J_Sensitivity_IAA	CD8 TEM continuous effects across models	S5D	supplementary_data/S_IAA_MOLECULAR/IAA17_E_CD8_TEM_continuous.tsv	6849	4
+S7K	S7K_Sensitivity_ID2	CD8 TEM ID2 estimates across models	ID2 (table only)	supplementary_data/S_IAA_MOLECULAR/IAA17_F_CD8_TEM_ID2.tsv	2	4
+S7L	S7L_Effect_correlations	Correlations between CD8 TEM effects across models	S5C,D (summary)	supplementary_data/S_IAA_MOLECULAR/IAA17_G_CD8_TEM_effect_correlations.tsv	2	10
+S8A	S8A_Marker_expression	Marker expression in sampled cells for annotation checks	S6A	supplementary_data/S_ALLEN_VALIDATION/A_marker_expression.tsv	1178	7
+S8B	S8B_Mapping_similarity	Within-lineage similarity of mapped subtypes	S6B	supplementary_data/S_ALLEN_VALIDATION/B_mapping_similarity.tsv	81	5
+S8C	S8C_Feature_age	Age associations for the 21 features	S7A,B	supplementary_data/S_ALLEN_VALIDATION/C_feature_age_associations.tsv	42	14
+S8D	S8D_Burden_age	Age associations for all three burden scores	6A	supplementary_data/S_ALLEN_VALIDATION/D_burden_age_models.tsv	6	12
+S8E	S8E_Prediction	Internal and external prediction metrics	1E, 6B	supplementary_data/S_ALLEN_VALIDATION/E_prediction_performance.tsv	2	7
+S8F	S8F_Donor_profiles	Donor features, burdens, predictions and CMV status	6A–E, S7C	supplementary_data/S_ALLEN_VALIDATION/F_donor_features_burdens_predictions_CMV.tsv	234	38
+S8G	S8G_Reference_parameters	Frozen OneK1K scaling parameters	6A,B, S7A,B (reference parameters)	supplementary_data/S_ALLEN_VALIDATION/G_frozen_reference_parameters.tsv	21	6
+S9A	S9A_Adjusted_models	CMV contrasts adjusted for age, sex and pool	6C (contrast), 6D	supplementary_data/S_ALLEN_CMV/A_adjusted_CMV_models.tsv	4	19
+S9B	S9B_Feature_models	Age and CMV effects on individual features	6E	supplementary_data/S_ALLEN_CMV/B_all_feature_joint_models.tsv	42	17
+S9C	S9C_Burden_profiles	Burden residual quadrants by CMV status	6D	supplementary_data/S_ALLEN_CMV/C_CMV_burden_quadrants.tsv	8	5
+S9D	S9D_Adjusted_immune_age	Adjusted predicted immune age by CMV status	6C (adjusted means)	supplementary_data/S_ALLEN_CMV/D_Fig6C_adjusted_immune_age.tsv	2	11
+S9E	S9E_IAA_groups	CMV prevalence in IAA groups	S7C	supplementary_data/S_ALLEN_CMV/E_IAA_group_comparisons.tsv	5	28
+S9F	S9F_CMV_expression	CD8 TEM expression by CMV status	6F	supplementary_data/S_ALLEN_CMV/F_CMV_transcriptome_all_tests.tsv	11588	12
+S9G	S9G_Matched_genes	Matched CD8 TEM gene effects across cohorts	6F	supplementary_data/S_ALLEN_CMV/G_IAA_CMV_matched_genes.tsv	121	22
+S9H	S9H_Hallmark_tests	Hallmark enrichment by CMV status	6G	supplementary_data/S_ALLEN_CMV/H_Hallmark_all_tests.tsv	98	9
+S9I	S9I_Pathway_comparison	Shared Hallmark pathways across cohorts	6G	supplementary_data/S_ALLEN_CMV/I_Hallmark_comparison.tsv	48	14
+S9J	S9J_Ranked_genes	Ranked genes for enrichment analysis	6G	supplementary_data/S_ALLEN_CMV/J_GSEA_ranked_genes.tsv	20457	3
+S9K	S9K_Composition_adjusted	State burden after adjustment for composition	Text only	supplementary_data/S_ALLEN_CMV/K_state_burden_composition_adjusted.tsv	2	14
+S9L	S9L_Sensitivity_genes	Matched gene effects using the reduced model	Text only	supplementary_data/S_ALLEN_CMV/L_IAA17_fixed121_effects.tsv	121	6
+S9M	S9M_Sensitivity_correlations	Cross-cohort correlations using the reduced model	Text only	supplementary_data/S_ALLEN_CMV/M_IAA17_fixed121_correlations.tsv	2	7

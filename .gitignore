@@ -1,41 +1,22 @@
-# macOS
-.DS_Store
+*
+!*/
+!README.md
+!WORKFLOW.md
+!requirements.txt
+!sources.tsv
+!tables.tsv
+!SHA256SUMS
+!.gitignore
+!tools/*.py
+!tools/*.R
+!src/*/*.py
+!src/*/*.R
+!src/*/*.tsv
+**/__pycache__/
+**/.venv/
+**/.DS_Store
 
-# Python/R cache
-__pycache__/
-*.py[cod]
-.Rhistory
-.RData
-.Rproj.user/
-
-# local configuration and secrets
-.env
-*.env
-!config.example.env
-config.env
-config.yml
-config.yaml
-
-# large data / outputs
-*.h5ad
-*.h5
-*.hdf5
-*.loom
-*.mtx
-*.rds
-*.RData
-*.qs
-*.parquet
-*.feather
-*.zip
-*.tar
-*.tar.gz
-*.tgz
-*.gz
-
-# generated local outputs
-figures/
-tables/
-reports/
-cache/
-outputs/
+!RELEASE.md
+!seeds.tsv
+!requirements-figures.txt
+!R-versions.txt

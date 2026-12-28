@@ -1,0 +1,61 @@
+suppressPackageStartupMessages({library(SingleCellExperiment);library(muscat);library(edgeR)})
+base='../../../revision_2026-11-30/02_analysis/continuous_iaa_all_donors'
+g=read.delim(file.path(base,'gene_annotation.tsv'))
+z=read.delim(file.path(base,'eligible_donor_subtype_samples.tsv'))
+o=read.delim('donors.tsv')
+j=match(z$donor_id,o$donor_id)
+stopifnot(nrow(g)==35528,all(z$n_cells>=20),all(z$age==o$age[j]),all(z$pool==o$pool[j]),all(z$sex==o$sex[j]),max(abs(z$immune_age_acceleration-o$IAA21[j]))<1e-7)
+z$IAA10=o$IAA17[j]/10;z$IAA_group=o$group17[j]
+st=unique(z$subtype);stopifnot(length(st)==14)
+dir.create('checkpoints',showWarnings=FALSE)
+step=function(s){
+ dest=file.path('checkpoints',paste0(s,'.rds'))
+ if(file.exists(dest))return(readRDS(dest))
+ cat(as.character(Sys.time()),s,'start\n')
+ d=z[z$subtype==s,];d=d[order(d$sample_id),];rownames(d)=as.character(d$sample_id)
+ file=file.path(base,'pseudobulk_counts',paste0(gsub(' ','_',s),'.int32.bin'))
+ v=readBin(file,integer(),n=nrow(g)*nrow(d),size=4)
+ stopifnot(length(v)==nrow(g)*nrow(d))
+ x=matrix(v,nrow=nrow(g),dimnames=list(g$gene_id,as.character(d$sample_id)))
+ stopifnot(all(colSums(x)==d$library_size),!anyDuplicated(d$donor_id))
+ i=d$IAA_group!='Middle';b=d[i,];b$IAA_group=factor(b$IAA_group,levels=c('Low','High'))
+ design=model.matrix(~IAA_group+age+factor(sex)+factor(pool),b)
+ stopifnot(qr(design)$rank==ncol(design),nrow(design)-ncol(design)>=20)
+ pb=SingleCellExperiment(assays=list(cluster=x[,i]),colData=S4Vectors::DataFrame(group_id=b$IAA_group,row.names=as.character(b$sample_id)))
+ metadata(pb)$experiment_info=data.frame(sample_id=as.character(b$sample_id),group_id=b$IAA_group)
+ metadata(pb)$agg_pars=list(assay='counts',by=c('cluster_id','sample_id'),fun='sum',scale=FALSE)
+ int_colData(pb)$n_cells=setNames(lapply(b$n_cells,function(n)setNames(as.integer(n),'cluster')),as.character(b$sample_id))
+ h=muscat::pbDS(pb,method='edgeR',design=design,coef=2,min_cells=20,filter='genes',verbose=FALSE)$table[['IAA_groupHigh']][['cluster']]
+ stopifnot(nrow(h)>0)
+ a=data.frame(subtype=s,gene_id=h$gene,gene_name=g$gene_name[match(h$gene,g$gene_id)],n_low=sum(b$IAA_group=='Low'),n_high=sum(b$IAA_group=='High'),logFC=h$logFC,F=h$F,PValue=h$p_val)
+ cat(as.character(Sys.time()),s,"muscat done\n")
+ design=model.matrix(~IAA10+age+factor(sex)+factor(pool),d)
+ stopifnot(qr(design)$rank==ncol(design),nrow(design)-ncol(design)>=20)
+ y=DGEList(counts=x,genes=g)
+ y=y[filterByExpr(y,design=design),,keep.lib.sizes=FALSE]
+ y=calcNormFactors(y,method='TMM')
+ y=estimateDisp(y,design,robust=TRUE)
+ fit=glmQLFit(y,design,robust=TRUE)
+ tt=glmQLFTest(fit,coef=2)$table
+ t=data.frame(subtype=s,y$genes,n=nrow(d),logFC=tt$logFC,F=tt$F,PValue=tt$PValue)
+ cat(s,nrow(a),nrow(t),'\n')
+ saveRDS(list(a,t),dest)
+ list(a,t)
+}
+u=parallel::mclapply(c('CD8 TEM',setdiff(st,'CD8 TEM')),step,mc.cores=8,mc.preschedule=FALSE)
+if(!all(sapply(u,is.list)))stop(as.character(u[!sapply(u,is.list)][[1]]))
+sig=read.delim('../../../revision_2026-11-29/02_analysis/nonstate_audit/state_gene_union.tsv')$gene_name
+stopifnot(length(sig)==36)
+for(k in 1:2){
+ a=do.call(rbind,lapply(u,'[[',k))
+ a$globin=a$gene_name%in%c('HBA1','HBA2','HBB','HBD','HBE1','HBG1','HBG2','HBM','HBQ1','HBZ')
+ if(k==1)a=a[!a$globin,]
+ stopifnot(all(is.finite(a$PValue)),!anyDuplicated(a[c('subtype','gene_id')]))
+ a$FDR_global=p.adjust(a$PValue,'BH')
+ a$nonstate=!a$globin&!a$gene_name%in%sig
+ a$hit=a$FDR_global<.05&a$nonstate
+ con=gzfile(c('highlow.tsv.gz','continuous.tsv.gz')[k],'wt')
+ write.table(a,con,sep='\t',row.names=FALSE,quote=FALSE);close(con)
+ print(table(a$subtype,a$hit))
+}
+print(sessionInfo())

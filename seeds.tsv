@@ -1,0 +1,39 @@
+source	line	seed_or_rng_reference
+src/01_composition/plot_onek1k_l2_umap.py	15	SEED = 20261115
+src/01_composition/plot_onek1k_l2_umap.py	69	rng = np.random.default_rng(SEED)
+src/01_composition/plot_selected_composition_age_scatter.py	42	def lowess_with_ci(age, proportion, seed, n_boot=200):
+src/01_composition/plot_selected_composition_age_scatter.py	47	rng = np.random.default_rng(seed)
+src/01_composition/plot_selected_composition_age_scatter.py	120	seed=20261115 + i)
+src/02_state/run_full_l2_aucell.R	3	p<-args[1];o<-args[2];set.seed(as.integer(args[3]))
+src/02_state/run_full_l2_aucell.py	16	cfg={'source':str(SRC),'chunk_cells':args.chunk_cells,'aucMaxRank':1777,'normAUC':True,'modules_sha256':hashlib.sha256((BASE/'geneset_manifest.tsv').read_bytes()).hexdigest(),'script_sha256':hashlib.sha256((BASE/'run_full_l2_aucell.R').read_bytes()).hexdigest(),'seed_base':20261117}
+src/02_state/step04_l2_stability_selection.py	25	def fit_once(x: np.ndarray, age: np.ndarray, seed: int) -> tuple[np.ndarray, float, float]:
+src/02_state/step04_l2_stability_selection.py	36	random_state=seed,
+src/02_state/step04_l2_stability_selection.py	47	"ap.add_argument(""--seed"", type=int, default=20261117)"
+src/02_state/step04_l2_stability_selection.py	76	rng = np.random.default_rng(args.seed)
+src/02_state/step04_l2_stability_selection.py	83	"coef, alpha, ratio = fit_once(x[idx], age[idx], args.seed + 2 * i + (mode == ""bootstrap""))"
+src/02_state/step04_l2_stability_selection.py	134	"""seed"": args.seed,"
+src/03_prediction/add_xgboost_age_predictor_12composition_9state.py	14	OUT, RNG_SEED, evaluate, load_data, metric_row,
+src/03_prediction/add_xgboost_age_predictor_12composition_9state.py	24	"random_state=RNG_SEED, n_jobs=1, tree_method=""hist"","
+src/03_prediction/explain_age_xgboost_treeshap.py	88	rng = np.random.default_rng(20261120)
+src/03_prediction/plot_combined_shap_panelD.py	34	cmap=plt.get_cmap('coolwarm');rng=np.random.default_rng(20261120);positions={f:i for i,f in enumerate(features)}
+src/03_prediction/train_age_predictors_12composition_9state.py	30	RNG_SEED = 20261118
+src/03_prediction/train_age_predictors_12composition_9state.py	70	"""Elastic Net"": (Pipeline(linear + [(""model"", ElasticNet(max_iter=20000, random_state=RNG_SEED))]), {"
+src/03_prediction/train_age_predictors_12composition_9state.py	76	"""Random forest"": (Pipeline(tree + [(""model"", RandomForestRegressor(n_estimators=160, random_state=RNG_SEED, n_jobs=1))]), {"
+src/03_prediction/train_age_predictors_12composition_9state.py	79	"""Gradient boosting"": (Pipeline(tree + [(""model"", HistGradientBoostingRegressor(random_state=RNG_SEED, early_stopping=False))]), {"
+src/03_prediction/train_age_predictors_12composition_9state.py	97	outer = list(StratifiedKFold(n_splits=5, shuffle=True, random_state=RNG_SEED).split(X, strata))
+src/03_prediction/train_age_predictors_12composition_9state.py	104	inner_cv = KFold(n_splits=3, shuffle=True, random_state=RNG_SEED + fold)
+src/04_expression/extract_leading_edge.py	1	"""""""Extract leading edges from the paired-seed globin sensitivity GSEA."""""""
+src/04_expression/run_hallmark_gsea.R	32	set.seed(20261130 + i)
+src/05_mapping/08_marker_dotplots.py	39	if len(x)>1000: x=x.sample(n=1000,random_state=20261112)
+src/06_transfer/extract_matched.py	19	SEED = 20261204
+src/06_transfer/extract_matched.py	67	rng = np.random.default_rng(SEED + start)
+src/06_transfer/run_external_validation.py	17	SEED = 20261104
+src/06_transfer/run_external_validation.py	29	n_jobs=4, random_state=SEED, verbosity=0)
+src/06_transfer/run_external_validation.py	39	cv=KFold(n_splits=5,shuffle=True,random_state=42)
+src/06_transfer/run_external_validation.py	106	n_training=len(train),n_external=len(test),seed=SEED,cv='5-fold shuffled, random_state=42',
+src/06_transfer/score_matched.R	34	set.seed(20261112L+start)
+src/06_transfer/score_state_9_AUCell.R	46	set.seed(20261112L+start)
+src/07_CMV/composition_adjusted_CMV.py	30	for y,ver in [('depthmatched_state_burden','depthmatched_single_seed')]:
+src/07_CMV/run_dual_cohort_gsea.R	54	run_fgsea <- function(rank_obj, label, seed) {
+src/07_CMV/run_dual_cohort_gsea.R	55	set.seed(seed)
+src/09_figures/plot_FigS3C.py	28	rng=np.random.default_rng(20261212)

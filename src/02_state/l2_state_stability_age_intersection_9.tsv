@@ -1,0 +1,10 @@
+candidate_id	lineage	subtype	module_id	n_donors	subsample_selection_frequency	bootstrap_selection_frequency	age_beta_per_decade	age_fdr
+CD8_TEM__naive_lymphoid_quiescence	CD8_T	CD8 TEM	naive_lymphoid_quiescence	966	1.0	1.0	0.0183939397163336	4.31403580417675e-05
+CD8_Naive__senescence_SASP_like	CD8_T	CD8 Naive	senescence_SASP_like	671	1.0	0.995	0.0488569504218264	4.31403580417675e-05
+CD8_TEM__cytotoxicity	CD8_T	CD8 TEM	cytotoxicity	966	1.0	1.0	0.0191364670780423	5.031384788237906e-05
+CD4_Naive__naive_lymphoid_quiescence	CD4_T	CD4 Naive	naive_lymphoid_quiescence	974	1.0	1.0	0.0169235174204845	0.0001166506573365
+CD8_TEM__cell_cycle_proliferation	CD8_T	CD8 TEM	cell_cycle_proliferation	966	1.0	1.0	0.0108690634360892	0.0018880263221987
+Treg__exhaustion_checkpoint	CD4_T	Treg	exhaustion_checkpoint	606	1.0	1.0	0.0315181530182044	0.0160954065986114
+CD4_TCM__naive_lymphoid_quiescence	CD4_T	CD4 TCM	naive_lymphoid_quiescence	980	0.985	0.98	0.0077833418977949	0.0214457353555271
+CD8_TEM__exhaustion_checkpoint	CD8_T	CD8 TEM	exhaustion_checkpoint	966	1.0	1.0	-0.009577509305719	0.0400472838982811
+NK__cell_cycle_proliferation	NK	NK	cell_cycle_proliferation	977	0.995	0.94	0.005389330979973	0.0400472838982811
